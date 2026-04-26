@@ -1,0 +1,216 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<def name="TableDataDef" namespace="GameData" xmlns="GameDataDefFmt" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="GameDataDefFmt ../../codegen/schema/DataTableDefinitionSchema.xsd" module="client|server" latest="2026-04-21 12:03:43" version="17" module-version="17">
+  <externals>
+    <import ref="Tag.xml" module="client|server" />
+    <import ref="CommonTypes.xml" module="client|server"/>
+    <import ref="NpcAppearanceData.xml" module="client|server" />
+    <import ref="NpcAIData.xml" module="client|server" />
+    <import ref="NpcEquipmentData.xml" module="client|server" />
+    <import ref="NpcMoveSpeedByStanceData.xml" module="client|server" />
+    <import ref="ContextActionData.xml" module="client|server" />
+    <import ref="ContextFilterData2.xml" module="client|server" excel-export="y" />
+    <import ref="RewardData2.xml" module="client|server" excel-export="y" />
+    <import ref="AFData.xml" module="client|server" excel-export="y" />
+    <import ref="AFGroupData.xml" module="client|server" excel-export="y" />
+    <import ref="WeakPointData.xml" module="client|server" excel-export="y" />
+    <import ref="ActionData.xml" module="client|server" excel-export="y" />
+    <import ref="FireLocationPreset.xml" module="client|server" excel-export="y" />
+    <import ref="ItemConsumeData.xml" module="client|server" excel-export="y" />
+    <import ref="ObjectCategoryData.xml" module="client|server" excel-export="y" />
+    <import ref="NpcStatData.xml" module="client|server" excel-export="y" />
+    <import ref="NpcDescriptionData.xml" module="client|server" excel-export="y" />
+    <import ref="ForceMovement.xml" module="client|server" excel-export="y" />
+    <import ref="DropItemOffsetData.xml" module="client|server" excel-export="y" />
+    <import ref="ContextAttackData.xml" module="client|server" excel-export="y" />
+    <import ref="NpcFootstepMovementData.xml" module="client|server" excel-export="y" />
+    <import ref="TransformActorData.xml" module="client|server" excel-export="y" />
+    <import ref="StoreData.xml" module="client|server" excel-export="y" />
+    <import ref="ItemRepairData.xml" module="client|server" excel-export="y" />
+    <import ref="ItemCraftTableData.xml" module="client|server" excel-export="y" />
+    <import ref="MissionDialogueData.xml" module="client|server" excel-export="y" />
+    <import ref="StatusEffectData.xml" module="client|server" excel-export="y" />
+    <import ref="ActionStanceData.xml" module="client|server" />
+    <import ref="VehicleAssignmentRule.xml" module="client|server" />
+    <import ref="NpcGradeData.xml" module="client|server" />
+  </externals>
+  <enums>
+    <enum name="PawnType" type="uenum" base="uint8" module="client|server" comment="생성할 Pawn들의 Type 선정 (CharacterType -> PawnType으로 이름 변경)">
+      <item name="Invalid" value="0" module="client|server" comment="Invalid(사용금지)" />
+      <item name="Character" value="1" module="client|server" comment="PC Character" />
+      <item name="TransformCharacter1" value="6" module="client|server" comment="PC Defender" />
+      <item name="TransformCharacter2" value="7" module="client|server" comment="PC Prologue" />
+      <item name="Human" value="10" module="client|server" comment="NPC Human" />
+      <item name="Orc" value="20" module="client|server" comment="NPC Orc" />
+      <item name="Orc_Skinny" value="21" module="client|server" comment="NPC Orc_skinny" />
+      <item name="Orc_Fat" value="22" module="client|server" comment="NPC Orc_fat" />
+      <item name="Orc_Bulk" value="23" module="client|server" comment="NPC Orc_bulk" />
+      <item name="Drone" value="30" module="client|server" comment="NPC용 Drone" />
+      <item name="PlayerDrone" value="31" module="client|server" comment="TG로 Spawn되며 PlayerCamera가 Drone에 붙어서 이동됨" />
+      <item name="Turret" value="50" module="client|server" comment="NPC용 Turret (TG로 Spawn되는 경우도 있음)" />
+      <item name="Colossus" value="60" module="client|server" comment="거대 보스 Colossus" />
+      <item name="Creature" value="70" module="client|server" comment="Creature" />
+      <item name="Hologram" value="99" module="client|server" comment="NoCollision설정하여 충돌 안함. (Edith등의 NPC용)" />
+      <item name="Helicopter" value="101" module="client|server" comment="헬기" />
+      <item name="Car" value="102" module="client|server" comment="자동차" />
+      <item name="WeaponStation" value="103" module="client|server" comment="고정형 터렛" />
+      <item name="Motorcycle" value="104" module="client|server" comment="오토바이" />
+      <item name="Powerloader" value="105" module="client|server" comment="파워로더" />
+		<item name="Jet" value="106" module="client|server" comment="제트기" />
+    </enum>
+    <enum name="RewardDropType" type="uenum" base="uint8" module="client|server" comment="RewardDropType">
+      <item name="Public" value="0" module="client|server" comment="자유 드랍" />
+      <item name="Individual" value="1" module="client|server" comment="개별 드랍" />
+      <item name="LastHit" value="2" module="client|server" comment="막타 드랍" />
+      <item name="SquadShared" value="3" module="client|server" comment="스쿼드 단위 드랍" />
+    </enum>
+  </enums>
+  <structs>
+    <record name="NpcData" module="client|server" comment="Nmaed Npc 케릭터 데이터">
+      <field name="UUID" type="id128" module="client|server" comment="데이터 ID, 필수" />
+      <field name="Alias" type="alias" module="client|server" comment="디스플레이 이름, 필수" />
+      <field name="Name" type="string" module="client|server" comment="디스플레이 이름" />
+      <field name="Comment" type="string" module="client|server" comment="데이터 설명" />
+      <field name="Usage" type="reference" reftype="NpcDescriptionData" module="client|server" comment="기획용 데이터-Usage(Test/FieldPlacement)" />
+      <field name="IsNamedNpc" type="bool" module="client|server" comment="Named 여부-UI 표시 필요" />
+      <!-- npc type field -->
+      <field name="CharacterType" type="PawnType" module="client|server" comment="생성할 instance type" />
+      <field name="ObjectCategory" type="reference" reftype="ObjectCategoryData" module="client|server" comment="Object Category" />
+      <field name="Gender" type="Gender" module="client|server" comment="Gender" />
+      <field name="Age" type="Age" module="client|server" comment="Age" />
+      <field name="Faction" type="GameFactionType" module="client|server" comment="npc 세력" />
+      <field name="AffectFactionRelation" type="bool" module="client|server" comment="피격/사망 시 Faction Relation 변경 여부" />
+      <field name="Job" type="NPCRoleType" module="client|server" comment="Npc Job" />
+      <field name="GradeData" type="reference" reftype="NpcGradeData" module="client|server" comment="Npc Grade 관련 데이터" />
+      <!-- level field -->
+      <field name="Level" type="int" module="client|server" comment="npc level" />
+      <field name="Grade" type="reference" reftype="NpcDescriptionData" module="client|server" comment="기획용 데이터-Grade" />
+      <!-- npc description field -->
+      <field name="BodyType" type="reference" reftype="NpcDescriptionData" module="client|server" comment="기획용 데이터-BodyType" />
+      <field name="Radius" type="float" module="client|server" comment="반경" />
+      <field name="Height" type="float" module="client|server" comment="높이" />
+      <field name="PhysicalMaterialID" type="int" module="client|server" comment="https://wiki.ncsoft.com/pages/viewpage.action?pageId=162218419" />
+      <field name="MainWeapon" type="reference" reftype="NpcDescriptionData" module="client|server" comment="기획용 데이터-MainWeapon" />
+      <field name="CombatStyle" type="reference" reftype="NpcDescriptionData" module="client|server" comment="기획용 데이터-CombatStyle" />
+      <field name="SpecialSkill" type="reference" reftype="NpcDescriptionData" module="client|server" comment="기획용 데이터-SpecialSkill" />
+      <!-- npc reference field -->
+      <field name="NpcAppearance" type="reference" reftype="NpcAppearanceData" module="client|server" comment="Npc 외형" />
+      <field name="NpcAI" type="reference" reftype="NpcAIData" module="client|server" comment="Npc AI" />
+      <field name="NpcEquipment" type="reference" reftype="NpcEquipmentData" module="client|server" comment="Npc 장비" />
+      <field name="NpcStat" type="reference" reftype="NpcStatData" module="client|server" comment="Npc 스탯" />
+      <field name="NpcMoveSpeed" type="reference" reftype="NpcMoveSpeedByStanceData" module="client|server" comment="Npc 이동속도" />
+      <!-- npc phase field -->
+      <field name="TransformActorList" type="reference[]" reftype="TransformActorData" max-size="3" module="client|server" comment="Transform Data List - Phase 사용 시에만 설정" />
+      <!-- action field -->
+      <field name="ActionDataTableName" type="string" module="client|server" comment="사용할 ActionDataTable명" />
+      <field name="ActionStanceDataTableName" type="string" module="client|server" comment="사용할 ActionStanceDataTable명" />
+      <field name="FireLocationPreset" type="reference" reftype="FireLocationPreset" module="client|server" comment="맨몸 사격 위치" />
+      <field name="ForceMovement" type="reference" reftype="ForceMovement" module="client|server" comment="" />
+      <field name="SpawnAction" type="reference" reftype="ActionData" module="client|server" comment="스폰 시 실행할 액션" />
+      <field name="DespawnAction_Dead" type="reference" reftype="ActionData" module="client|server" comment="디스폰 시 사망(Dead)상태일 경우 실행할 액션" />
+      <field name="DespawnAction_Live" type="reference" reftype="ActionData" module="client|server" comment="디스폰 시 액션 실행" />
+      <field name="RequestSupportAction" type="reference" reftype="ActionData" module="client|server" comment="지원 요청 시 실행할 액션" />
+      <field name="UseItemId_Throw" type="reference" reftype="ItemConsumeData" module="client|server" comment="사용할 투척 아이템" />
+      <field name="UseItemId_Drug" type="reference" reftype="ItemConsumeData" module="client|server" comment="사용할 약물 아이템" />
+      
+      <field name="InjuredContextFilter1" type="reference" reftype="ContextFilterData2" module="client|server" comment="부상 조건 (1)" />
+      <field name="InjuredAF1" type="reference" reftype="AFData" module="client|server" comment="부상처리를 위한 AF" />
+      <field name="InjuredContextFilter2" type="reference" reftype="ContextFilterData2" module="client|server" comment="부상 조건 (2)" />
+      <field name="InjuredAF2" type="reference" reftype="AFData" module="client|server" comment="부상처리를 위한 AF" />
+      <field name="DieContextFilter_Real1" type="reference" reftype="ContextFilterData2" module="client|server" comment="진짜 사망 조건 (1)" />
+      <field name="DieAction_Real1" type="reference" reftype="ActionData" module="client|server" comment="진짜 사망 액션" />
+      <field name="DieContextFilter_Real2" type="reference" reftype="ContextFilterData2" module="client|server" comment="진짜 사망 조건 (2)" />
+      <field name="DieAction_Real2" type="reference" reftype="ActionData" module="client|server" comment="진짜 사망 액션" />
+      <field name="DieContextFilter_Fake" type="reference" reftype="ContextFilterData2" module="client|server" comment="가짜 사망(부활예정) 조건" />
+      <field name="DieAction_Fake" type="reference" reftype="ActionData" module="client|server" comment="가짜 사망(부활예정) 액션" />
+      
+      <field name="ReviveAction" type="reference" reftype="ActionData" module="client|server" comment="부활 액션" />
+      <field name="RevivalDelay_Min" type="float" module="client|server" comment="부활대기시간 - 최소" />
+      <field name="RevivalDelay_Max" type="float" module="client|server" comment="부활대기시간 - 최대" />
+      <field name="RevivalDelay_Interval" type="float" module="client|server" comment="부활대기시간 - 대기시간 증가값 (부활 시 마다 대기시간이 interval만큼 추가됨" />
+
+      <field name="VehicleForceGetOffAction" type="reference" reftype="ActionData" module="client|server" comment="탈것 강제 하차 action" />
+      <field name="MoveToValidLocationAction" type="reference" reftype="ActionData" module="client|server" comment="valid location 이동 action" />
+      <!-- idle anim field -->
+      <field name="IdleVariation_ShowAssetPath" type="assetpath" module="client|server" comment="Show Asset경로, IdleVariation" />
+      <field name="PatrolVariation_ShowAssetPath" type="assetpath" module="client|server" comment="Show Asset경로, PatrolVariation" />
+      <!-- protection property field -->
+      <field name="ProtectionProperty" type="ProtectionProperty" module="client|server" comment="protection property" />
+      <field name="ProtectionLevel" type="int" module="client|server" comment="protection level" />
+      <!-- af field -->
+      <field name="AF1" type="reference" reftype="AFData" module="client|server" comment="Spawn 시 적용될 AF" />
+      <field name="AF2" type="reference" reftype="AFData" module="client|server" comment="Spawn 시 적용될 AF" />
+      <field name="AFGroup" type="reference" reftype="AFGroupData" module="client|server" comment="Spawn 시 적용될 AF Group" />
+      <field name="GrenadeFailGroggyAF" type="reference" reftype="AFData" module="client|server" comment="수류탄 투척 중 피격시 AF" />
+      <field name="GroggyAFByPunchType1" type="reference" reftype="AFData" module="client|server" comment="Groggy 시 적용될 AF" />
+      <field name="GroggyAFByPunchType2" type="reference" reftype="AFData" module="client|server" comment="Groggy 시 적용될 AF" />
+      <field name="GroggyAFByPunchType3" type="reference" reftype="AFData" module="client|server" comment="Groggy 시 적용될 AF" />
+      <field name="GroggyAFByPunchType4" type="reference" reftype="AFData" module="client|server" comment="Groggy 시 적용될 AF" />
+      
+      <field name="StatusEffectIgnite" type="reference" reftype="StatusEffectData" module="client|server" comment="Ignite 속성에 적용할 status effect" />
+      <field name="StatusEffectShock" type="reference" reftype="StatusEffectData" module="client|server" comment="Shock 속성에 적용할 status effect" />
+      <field name="StatusEffectPoison" type="reference" reftype="StatusEffectData" module="client|server" comment="Poison 속성에 적용할 status effect" />
+      <field name="StatusEffectDecay" type="reference" reftype="StatusEffectData" module="client|server" comment="Decay 속성에 적용할 status effect" />
+      <field name="StatusEffectFreeze" type="reference" reftype="StatusEffectData" module="client|server" comment="Freeze 속성에 적용할 status effect" />
+      <field name="StatusEffectFlashbang" type="reference" reftype="StatusEffectData" module="client|server" comment="Flashbang 속성에 적용할 status effect" />
+      <field name="StatusEffectExtra" type="reference" reftype="StatusEffectData" module="client|server" comment="Extra 속성에 적용할 status effect" />
+      <field name="StatusEffectBleeding" type="reference" reftype="StatusEffectData" module="client|server" comment="Bleeding 속성에 적용할 status effect" />
+
+      <field name="ContextFilter1" type="reference" reftype="ContextFilterData2" module="client|server" comment="ContextFilter" />
+      <field name="ContextFilter1_AF" type="reference" reftype="AFData" module="client|server" comment="ContextFilter 만족 시 AF" />
+      <field name="ContextFilter1_AFGroup" type="reference" reftype="AFGroupData" module="client|server" comment="ContextFilter 만족 시 AF Group" />
+      <field name="ContextFilter2" type="reference" reftype="ContextFilterData2" module="client|server" comment="ContextFilter" />
+      <field name="ContextFilter2_AF" type="reference" reftype="AFData" module="client|server" comment="ContextFilter 만족 시 AF" />
+      <field name="ContextFilter2_AFGroup" type="reference" reftype="AFGroupData" module="client|server" comment="ContextFilter 만족 시 AF Group" />
+      <field name="ContextFilter3" type="reference" reftype="ContextFilterData2" module="client|server" comment="ContextFilter" />
+      <field name="ContextFilter3_AF" type="reference" reftype="AFData" module="client|server" comment="ContextFilter 만족 시 AF" />
+      <field name="ContextFilter3_AFGroup" type="reference" reftype="AFGroupData" module="client|server" comment="ContextFilter 만족 시 AF Group" />
+      <field name="ContextFilter4" type="reference" reftype="ContextFilterData2" module="client|server" comment="ContextFilter" />
+      <field name="ContextFilter4_AF" type="reference" reftype="AFData" module="client|server" comment="ContextFilter 만족 시 AF" />
+      <field name="ContextFilter4_AFGroup" type="reference" reftype="AFGroupData" module="client|server" comment="ContextFilter 만족 시 AF Group" />
+      <field name="ContextFilter5" type="reference" reftype="ContextFilterData2" module="client|server" comment="ContextFilter" />
+      <field name="ContextFilter5_AF" type="reference" reftype="AFData" module="client|server" comment="ContextFilter 만족 시 AF" />
+      <field name="ContextFilter5_AFGroup" type="reference" reftype="AFGroupData" module="client|server" comment="ContextFilter 만족 시 AF Group" />
+      
+      <!-- weak point field -->
+      <field name="WeakPointDataID" type="reference[]" reftype="WeakPointData" max-size="8" module="client|server" comment="약점" />
+      <field name="UseRandomWeakPoint" type="bool" module="client|server" comment="약점 랜덤 활성화 여부" />
+      <field name="RandomWeakPointCount" type="int" module="client|server" comment="약점 랜덤 활성화 갯수-UseRandomWeakPoint true 시 동작" />
+      <!-- reward field -->
+      <field name="RewardDataId" type="reference" reftype="RewardData2" module="client|server" comment="RewardData2 ID NPC가 지급할 리워드 그룹 데이터" />
+      <field name="RewardDropType" type="RewardDropType" default="Public" module="client|server" comment="RewardDropType" />
+      <field name="RewardAtFinishDieAction" type="bool" module="client|server" comment="Die Action 끝난 후 Reward Drop 여부" />
+      <field name="ContextActionDataId" type="reference" reftype="ContextActionData" module="client|server" comment="PC가 대상에게 Interact키를 누를 때 실행할 ContextAction연동.(Caster의 Action실행)" />
+      <field name="DropOffsetDataId" type="reference" reftype="DropItemOffsetData" module="client|server" comment="DropItemOffsetData ID NPC가 죽을 때 템을 드랍하는 방식" />
+      <field name="ColorPresetAlias" type="string" module="client|server" comment="색상 언리얼 데이터 테이블과 맵핑하기 위한 키" />
+      <!-- context attack -->
+      <field name="ContextAttackAlias" type="reference" reftype="ContextAttackData" module="client|server" comment="context attack 사용" />
+      <!-- FootStep -->
+      <field name="NpcFootstepMovement" type="reference" reftype="NpcFootstepMovementData" module="client|server" comment="context attack 사용 " />
+      <!-- Store -->
+      <field name="StoreData" type="reference" reftype="StoreData" module="client|server" comment="상인 NPC에게 부여할 상점데이터 ID" />
+      <field name="StateShowGroupAlias" type="string" module="client|server" comment="상인 NPC Show 연출 재생할 InteractionStateShowGroupData Alias" />
+      <!-- Repair -->
+      <field name="ItemRepairData" type="reference" reftype="ItemRepairData" module="client|server" comment="NPC에게 부여할 수리 dataID" />
+      <!-- Craft -->
+      <field name="ItemCraftTableData" type="reference" reftype="ItemCraftTableData" module="client|server" comment="제작 관련 NPC에 부여할 제작대 데이터 ID" />
+      <!-- MissionDialogue(Deprecated) -->
+      <field name="MissionDialogueData" type="reference" reftype="MissionDialogueData" module="client|server" comment="미션 단계별로 부여할 대화 (Deprecated)" />
+			<!-- PJsonDialogueAssignData -->
+      <field name="DialogueAssignDataAlias" type="string" module="client|server" comment="PJsonDialogueAssignData" />
+			<!-- NamePlateUI -->
+      <field name="NPCIconAlias" type="string" module="client|server" comment="해당 NPC의 기능을 알려주는 아이콘 Alias" />
+      <field name="NamePlateRadius" type="float" module="client|server" comment="네임플레이트를 출력할 반지름 거리(해당 NPC를 기준으로 반지름 거리만큼 원형 범위 설정)" />
+      <!-- MusicEvent -->
+      <field name="StartMusicEvent" type="assetpath" module="client|server" comment="NPC가 Combat 상태가 되면 실행" />
+      <field name="EndMusicEvent" type="assetpath" module="client|server" comment="NPC가 사망 또는 Combat상태가 아니면 실행" />
+	    <field name="HitAdditiveScale" type="float" default="1.0" module="client|server" comment="히트 애디티브 강도" />
+
+      <field name="OverrideInitStance" type="Stance" module="client|server" default="Invalid" comment="Npc가 초기화될 때 세팅할 Stance" />
+      <field name="VehicleAssignmentRule" type="reference" reftype="VehicleAssignmentRule" module="client|server" comment="" />
+
+      <!-- [LLL-153996] 기능성 NPC 비콘(가이드라인) -->
+      <field name="UIBeaconDataAlias" type="string" module="client|server" comment="PJsonUIBeaconData Alias" />
+      <field name="UIIconPresetDataAlias" type="string" module="client|server" comment="PJsonUIIconPresetData Alias" />
+    </record>
+  </structs>
+</def>
